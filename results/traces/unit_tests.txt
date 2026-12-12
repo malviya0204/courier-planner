@@ -1,0 +1,20 @@
+test_distances (test_algorithms.TestDijkstra.test_distances) ... ok
+test_path (test_algorithms.TestDijkstra.test_path) ... ok
+test_nothing_fits (test_algorithms.TestKnapsack.test_nothing_fits) ... ok
+test_plan_trip_respects_capacity (test_algorithms.TestKnapsack.test_plan_trip_respects_capacity) ... ok
+test_textbook_example (test_algorithms.TestKnapsack.test_textbook_example) ... ok
+test_zero_capacity (test_algorithms.TestKnapsack.test_zero_capacity) ... ok
+test_expand_route_is_connected (test_algorithms.TestRouting.test_expand_route_is_connected) ... ok
+test_nn_never_beats_optimum (test_algorithms.TestRouting.test_nn_never_beats_optimum) ... ok
+test_tour_visits_every_stop_once (test_algorithms.TestRouting.test_tour_visits_every_stop_once) ... ok
+test_two_opt_never_worse (test_algorithms.TestRouting.test_two_opt_never_worse) ... ok
+test_empty_and_single (test_algorithms.TestSorting.test_empty_and_single) ... ok
+test_insertion_matches_merge (test_algorithms.TestSorting.test_insertion_matches_merge) ... ok
+test_merge_sort_numbers (test_algorithms.TestSorting.test_merge_sort_numbers) ... ok
+test_parcel_order_deadline_then_priority (test_algorithms.TestSorting.test_parcel_order_deadline_then_priority) ... ok
+test_stability (test_algorithms.TestSorting.test_stability) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK

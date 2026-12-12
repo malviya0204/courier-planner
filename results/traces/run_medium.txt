@@ -1,0 +1,99 @@
+
+======================================================================
+INPUT  (data/medium)
+======================================================================
+Parcels: 100   Locations: 40   Roads: 112   Van capacity: 60 kg
+  P001  w= 3kg  prio=10  deadline= 2h  -> L032
+  P002  w= 1kg  prio= 4  deadline= 5h  -> L009
+  P003  w=12kg  prio= 4  deadline= 7h  -> L026
+  P004  w=15kg  prio= 8  deadline= 2h  -> L011
+  P005  w= 8kg  prio= 7  deadline= 9h  -> L018
+  P006  w=15kg  prio= 3  deadline= 7h  -> L036
+  P007  w= 5kg  prio= 7  deadline= 6h  -> L025
+  P008  w= 4kg  prio= 3  deadline= 2h  -> L012
+  P009  w= 3kg  prio= 4  deadline=11h  -> L015
+  P010  w= 1kg  prio= 8  deadline=10h  -> L012
+  ... (90 more)
+
+======================================================================
+STEP 1 - PRIORITISED PARCEL LIST (merge sort: deadline asc, priority desc)
+======================================================================
+  P021  w= 6kg  prio=10  deadline= 1h  -> L005
+  P043  w=10kg  prio=10  deadline= 1h  -> L031
+  P030  w=12kg  prio= 9  deadline= 1h  -> L034
+  P067  w=15kg  prio= 9  deadline= 1h  -> L016
+  P085  w=12kg  prio= 6  deadline= 1h  -> L022
+  P011  w= 5kg  prio= 5  deadline= 1h  -> L010
+  P068  w= 4kg  prio= 5  deadline= 1h  -> L007
+  P094  w= 2kg  prio= 5  deadline= 1h  -> L012
+  P055  w=14kg  prio= 4  deadline= 1h  -> L017
+  P049  w= 3kg  prio= 3  deadline= 1h  -> L010
+  ... (90 more)
+
+======================================================================
+STEP 2 - PACKING PLAN (0/1 knapsack, value = priority)
+======================================================================
+Selected 21 parcels | load 60/60 kg | total priority value 145
+  P021  w= 6kg  prio=10  deadline= 1h  -> L005
+  P094  w= 2kg  prio= 5  deadline= 1h  -> L012
+  P001  w= 3kg  prio=10  deadline= 2h  -> L032
+  P017  w= 1kg  prio= 4  deadline= 2h  -> L014
+  P061  w= 3kg  prio= 9  deadline= 3h  -> L034
+  P080  w= 3kg  prio= 5  deadline= 3h  -> L030
+  P082  w= 3kg  prio= 4  deadline= 3h  -> L028
+  P042  w= 4kg  prio= 6  deadline= 4h  -> L031
+  P002  w= 1kg  prio= 4  deadline= 5h  -> L009
+  P039  w= 4kg  prio=10  deadline= 6h  -> L029
+  ... (11 more)
+
+Left for next trip: 79 parcels
+  P043  w=10kg  prio=10  deadline= 1h  -> L031
+  P030  w=12kg  prio= 9  deadline= 1h  -> L034
+  P067  w=15kg  prio= 9  deadline= 1h  -> L016
+  P085  w=12kg  prio= 6  deadline= 1h  -> L022
+  P011  w= 5kg  prio= 5  deadline= 1h  -> L010
+  ... (74 more)
+
+======================================================================
+STEP 3 - SHORTEST PATHS FROM DEPOT (Dijkstra)
+======================================================================
+  D -> L005    15.8 km   via D -> L012 -> L005
+  D -> L006    47.4 km   via D -> L020 -> L019 -> L038 -> L026 -> L006
+  D -> L008    54.4 km   via D -> L020 -> L009 -> L008
+  D -> L009    21.2 km   via D -> L020 -> L009
+  D -> L010    53.1 km   via D -> L020 -> L009 -> L010
+  D -> L012    11.0 km   via D -> L012
+  D -> L014    38.9 km   via D -> L020 -> L019 -> L014
+  D -> L017    16.8 km   via D -> L007 -> L017
+  D -> L025    49.9 km   via D -> L020 -> L002 -> L015 -> L024 -> L025
+  D -> L026    43.2 km   via D -> L020 -> L019 -> L038 -> L026
+  ... (7 more)
+
+======================================================================
+STEP 4 - DELIVERY ROUTE (nearest-neighbour TSP)
+======================================================================
+Stop order : D -> L012 -> L005 -> L017 -> L039 -> L028 -> L014 -> L034 -> L026 -> L006 -> L008 -> L009 -> L032 -> L031 -> L029 -> L030 -> L025 -> L010 -> D
+Road path  : D -> L012 -> L005 -> L017 -> L005 -> L004 -> L039 -> L003 -> L028 -> L014 -> L019 -> L038 -> L034 -> L026 -> L006 -> L023 -> L008 -> L009 -> L032 -> L031 -> L029 -> L030 -> L025 -> L010 -> L009 -> L020 -> D
+
+Leg-by-leg:
+    1. D     -> L012    11.0 km
+    2. L012  -> L005     4.8 km
+    3. L005  -> L017     6.9 km
+    4. L017  -> L039    29.5 km
+    5. L039  -> L028    13.2 km
+    6. L028  -> L014    10.0 km
+    7. L014  -> L034    19.9 km
+    8. L034  -> L026     6.5 km
+    9. L026  -> L006     4.2 km
+   10. L006  -> L008    14.2 km
+   18. L010  -> D       53.1 km
+TOTAL ROUTE LENGTH (nearest neighbour): 259.7 km
+After 2-opt improvement              : 250.6 km
+
+======================================================================
+RUNTIME OF MAJOR STEPS
+======================================================================
+  sort           0.139 ms
+  knapsack       0.416 ms
+  dijkstra       1.035 ms
+  tsp_nn         0.033 ms

@@ -1,0 +1,120 @@
+
+======================================================================
+INPUT  (data/small)
+======================================================================
+Parcels: 12   Locations: 10   Roads: 16   Van capacity: 30 kg
+  P01   w= 5kg  prio= 8  deadline= 4h  -> A
+  P02   w= 8kg  prio= 6  deadline= 2h  -> B
+  P03   w= 3kg  prio= 9  deadline= 4h  -> C
+  P04   w=10kg  prio= 4  deadline= 8h  -> E
+  P05   w= 6kg  prio= 7  deadline= 6h  -> F
+  P06   w= 4kg  prio=10  deadline= 2h  -> G
+  P07   w=12kg  prio= 5  deadline=10h  -> H
+  P08   w= 2kg  prio= 3  deadline= 6h  -> I
+  P09   w= 7kg  prio= 8  deadline= 3h  -> J
+  P10   w= 9kg  prio= 2  deadline=12h  -> A
+  P11   w= 3kg  prio= 6  deadline= 5h  -> E
+  P12   w= 6kg  prio= 9  deadline= 6h  -> H
+
+Customer graph (adjacency list, distances in km):
+  A    Sector 21 Market   -> B(1), D(4), E(5)
+  B    City Hospital      -> A(1), C(3), D(2), F(6)
+  C    Railway Colony     -> B(3), D(7), F(2), G(4)
+  D    Central Depot      -> A(4), B(2), C(7)
+  E    Tech Park          -> A(5), F(3), H(4)
+  F    Green Valley Apts  -> B(6), C(2), E(3), I(5)
+  G    Old Town Square    -> C(4), I(2), J(6)
+  H    University Gate    -> E(4), I(3)
+  I    Lake View Villas   -> F(5), G(2), H(3), J(4)
+  J    Industrial Area    -> G(6), I(4)
+
+======================================================================
+STEP 1 - PRIORITISED PARCEL LIST (merge sort: deadline asc, priority desc)
+======================================================================
+  P06   w= 4kg  prio=10  deadline= 2h  -> G
+  P02   w= 8kg  prio= 6  deadline= 2h  -> B
+  P09   w= 7kg  prio= 8  deadline= 3h  -> J
+  P03   w= 3kg  prio= 9  deadline= 4h  -> C
+  P01   w= 5kg  prio= 8  deadline= 4h  -> A
+  P11   w= 3kg  prio= 6  deadline= 5h  -> E
+  P12   w= 6kg  prio= 9  deadline= 6h  -> H
+  P05   w= 6kg  prio= 7  deadline= 6h  -> F
+  P08   w= 2kg  prio= 3  deadline= 6h  -> I
+  P04   w=10kg  prio= 4  deadline= 8h  -> E
+  P07   w=12kg  prio= 5  deadline=10h  -> H
+  P10   w= 9kg  prio= 2  deadline=12h  -> A
+
+======================================================================
+STEP 2 - PACKING PLAN (0/1 knapsack, value = priority)
+======================================================================
+DP table  dp[i][w] = best value using first i parcels with limit w kg
+item\w    0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25  26  27  28  29  30
+-----------------------------------------------------------------------------------------------------------------------------------
+  -       0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+P06       0   0   0   0  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10
+P02       0   0   0   0  10  10  10  10  10  10  10  10  16  16  16  16  16  16  16  16  16  16  16  16  16  16  16  16  16  16  16
+P09       0   0   0   0  10  10  10  10  10  10  10  18  18  18  18  18  18  18  18  24  24  24  24  24  24  24  24  24  24  24  24
+P03       0   0   0   9  10  10  10  19  19  19  19  19  19  19  27  27  27  27  27  27  27  27  33  33  33  33  33  33  33  33  33
+P01       0   0   0   9  10  10  10  19  19  19  19  19  27  27  27  27  27  27  27  35  35  35  35  35  35  35  35  41  41  41  41
+P11       0   0   0   9  10  10  15  19  19  19  25  25  27  27  27  33  33  33  33  35  35  35  41  41  41  41  41  41  41  41  47
+P12       0   0   0   9  10  10  15  19  19  19  25  25  27  28  28  33  34  34  36  36  36  42  42  42  42  44  44  44  50  50  50
+P05       0   0   0   9  10  10  15  19  19  19  25  25  27  28  28  33  34  34  36  36  36  42  42  42  43  44  44  49  50  50  50
+P08       0   0   3   9  10  12  15  19  19  22  25  25  28  28  30  33  34  36  37  37  39  42  42  45  45  45  46  49  50  52  53
+P04       0   0   3   9  10  12  15  19  19  22  25  25  28  28  30  33  34  36  37  37  39  42  42  45  45  45  46  49  50  52  53
+P07       0   0   3   9  10  12  15  19  19  22  25  25  28  28  30  33  34  36  37  37  39  42  42  45  45  45  46  49  50  52  53
+P10       0   0   3   9  10  12  15  19  19  22  25  25  28  28  30  33  34  36  37  37  39  42  42  45  45  45  46  49  50  52  53
+
+Selected 7 parcels | load 30/30 kg | total priority value 53
+  P06   w= 4kg  prio=10  deadline= 2h  -> G
+  P09   w= 7kg  prio= 8  deadline= 3h  -> J
+  P03   w= 3kg  prio= 9  deadline= 4h  -> C
+  P01   w= 5kg  prio= 8  deadline= 4h  -> A
+  P11   w= 3kg  prio= 6  deadline= 5h  -> E
+  P12   w= 6kg  prio= 9  deadline= 6h  -> H
+  P08   w= 2kg  prio= 3  deadline= 6h  -> I
+
+Left for next trip: 5 parcels
+  P02   w= 8kg  prio= 6  deadline= 2h  -> B
+  P05   w= 6kg  prio= 7  deadline= 6h  -> F
+  P04   w=10kg  prio= 4  deadline= 8h  -> E
+  P07   w=12kg  prio= 5  deadline=10h  -> H
+  P10   w= 9kg  prio= 2  deadline=12h  -> A
+
+======================================================================
+STEP 3 - SHORTEST PATHS FROM DEPOT (Dijkstra)
+======================================================================
+  D -> A        3.0 km   via D -> B -> A
+  D -> C        5.0 km   via D -> B -> C
+  D -> E        8.0 km   via D -> B -> A -> E
+  D -> G        9.0 km   via D -> B -> C -> G
+  D -> H       12.0 km   via D -> B -> A -> E -> H
+  D -> I       11.0 km   via D -> B -> C -> G -> I
+  D -> J       15.0 km   via D -> B -> C -> G -> J
+
+======================================================================
+STEP 4 - DELIVERY ROUTE (nearest-neighbour TSP)
+======================================================================
+Stop order : D -> A -> C -> G -> I -> H -> E -> J -> D
+Road path  : D -> B -> A -> B -> C -> G -> I -> H -> E -> H -> I -> J -> G -> C -> B -> D
+
+Leg-by-leg:
+    1. D     -> A        3.0 km
+    2. A     -> C        4.0 km
+    3. C     -> G        4.0 km
+    4. G     -> I        2.0 km
+    5. I     -> H        3.0 km
+    6. H     -> E        4.0 km
+    7. E     -> J       11.0 km
+    8. J     -> D       15.0 km
+TOTAL ROUTE LENGTH (nearest neighbour): 46.0 km
+After 2-opt improvement              : 34.0 km
+Exact optimum (brute force)          : 34.0 km  [D -> A -> E -> H -> I -> J -> G -> C -> D]
+Nearest-neighbour is 35.3% above optimal
+
+======================================================================
+RUNTIME OF MAJOR STEPS
+======================================================================
+  sort           0.019 ms
+  knapsack       0.039 ms
+  dijkstra       0.098 ms
+  tsp_nn         0.018 ms

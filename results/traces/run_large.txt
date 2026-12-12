@@ -1,0 +1,99 @@
+
+======================================================================
+INPUT  (data/large)
+======================================================================
+Parcels: 1000   Locations: 300   Roads: 857   Van capacity: 120 kg
+  P0001 w= 6kg  prio= 5  deadline= 5h  -> L290
+  P0002 w=12kg  prio=10  deadline= 4h  -> L143
+  P0003 w=13kg  prio= 4  deadline= 4h  -> L128
+  P0004 w= 9kg  prio= 4  deadline=11h  -> L021
+  P0005 w=11kg  prio= 1  deadline= 1h  -> L139
+  P0006 w= 5kg  prio= 7  deadline= 1h  -> L020
+  P0007 w= 2kg  prio= 4  deadline= 9h  -> L143
+  P0008 w= 2kg  prio= 2  deadline=11h  -> L083
+  P0009 w= 9kg  prio= 4  deadline=11h  -> L192
+  P0010 w= 8kg  prio= 8  deadline= 6h  -> L108
+  ... (990 more)
+
+======================================================================
+STEP 1 - PRIORITISED PARCEL LIST (merge sort: deadline asc, priority desc)
+======================================================================
+  P0046 w=12kg  prio=10  deadline= 1h  -> L211
+  P0199 w= 3kg  prio=10  deadline= 1h  -> L255
+  P0343 w= 5kg  prio=10  deadline= 1h  -> L005
+  P0426 w=11kg  prio=10  deadline= 1h  -> L114
+  P0688 w= 4kg  prio=10  deadline= 1h  -> L211
+  P0712 w= 2kg  prio=10  deadline= 1h  -> L236
+  P0775 w=15kg  prio=10  deadline= 1h  -> L007
+  P0808 w= 3kg  prio=10  deadline= 1h  -> L015
+  P0075 w= 9kg  prio= 9  deadline= 1h  -> L078
+  P0181 w= 2kg  prio= 9  deadline= 1h  -> L004
+  ... (990 more)
+
+======================================================================
+STEP 2 - PACKING PLAN (0/1 knapsack, value = priority)
+======================================================================
+Selected 86 parcels | load 120/120 kg | total priority value 637
+  P0712 w= 2kg  prio=10  deadline= 1h  -> L236
+  P0181 w= 2kg  prio= 9  deadline= 1h  -> L004
+  P0370 w= 1kg  prio= 9  deadline= 1h  -> L271
+  P0188 w= 1kg  prio= 8  deadline= 1h  -> L093
+  P0545 w= 2kg  prio= 8  deadline= 1h  -> L286
+  P0554 w= 1kg  prio= 7  deadline= 1h  -> L077
+  P0817 w= 2kg  prio= 7  deadline= 1h  -> L243
+  P0419 w= 2kg  prio=10  deadline= 2h  -> L280
+  P0827 w= 2kg  prio= 9  deadline= 2h  -> L213
+  P0946 w= 1kg  prio= 8  deadline= 2h  -> L281
+  ... (76 more)
+
+Left for next trip: 914 parcels
+  P0046 w=12kg  prio=10  deadline= 1h  -> L211
+  P0199 w= 3kg  prio=10  deadline= 1h  -> L255
+  P0343 w= 5kg  prio=10  deadline= 1h  -> L005
+  P0426 w=11kg  prio=10  deadline= 1h  -> L114
+  P0688 w= 4kg  prio=10  deadline= 1h  -> L211
+  ... (909 more)
+
+======================================================================
+STEP 3 - SHORTEST PATHS FROM DEPOT (Dijkstra)
+======================================================================
+  D -> L004    21.4 km   via D -> L272 -> L091 -> L130 -> L149 -> L138 -> L004
+  D -> L017    31.6 km   via D -> L272 -> L273 -> L017
+  D -> L019    32.6 km   via D -> L272 -> L091 -> L249 -> L009 -> L252 -> L123 -> L095 -> L299 -> L043 -> L019
+  D -> L022    30.5 km   via D -> L272 -> L091 -> L249 -> L009 -> L252 -> L200 -> L168 -> L100 -> L286 -> L232 -> L022
+  D -> L025    38.5 km   via D -> L283 -> L197 -> L170 -> L258 -> L259 -> L025
+  D -> L033    52.0 km   via D -> L283 -> L197 -> L170 -> L258 -> L259 -> L065 -> L032 -> L033
+  D -> L037    27.3 km   via D -> L144 -> L192 -> L107 -> L103 -> L275 -> L208 -> L036 -> L037
+  D -> L038    25.1 km   via D -> L283 -> L050 -> L227 -> L183 -> L184 -> L038
+  D -> L041    30.8 km   via D -> L002 -> L015 -> L217 -> L162 -> L080 -> L226 -> L088 -> L139 -> L160 -> L119 -> L041
+  D -> L043    28.6 km   via D -> L272 -> L091 -> L249 -> L009 -> L252 -> L123 -> L095 -> L299 -> L043
+  ... (65 more)
+
+======================================================================
+STEP 4 - DELIVERY ROUTE (nearest-neighbour TSP)
+======================================================================
+Stop order : D -> L227 -> L269 -> L231 -> L194 -> L082 -> L037 -> L199 -> L275 -> L097 -> L172 -> L261 -> L240 -> L206 -> L081 -> L041 -> L152 -> L004 -> L203 -> L241 -> L244 -> L236 -> L145 -> L243 -> L185 -> L109 -> L287 -> L239 -> L093 -> L182 -> L281 -> L141 -> L105 -> L043 -> L201 -> L089 -> L019 -> L164 -> L177 -> L271 -> L132 -> L135 -> L174 -> L291 -> L234 -> L157 -> L070 -> L260 -> L218 -> L219 -> L033 -> L121 -> L259 -> L213 -> L025 -> L125 -> L053 -> L195 -> L017 -> L253 -> L251 -> L191 -> L022 -> L286 -> L118 -> L111 -> L154 -> L284 -> L127 -> L280 -> L176 -> L270 -> L038 -> L225 -> L077 -> L285 -> D
+Road path  : 182 road nodes (too long to print)
+
+Leg-by-leg:
+    1. D     -> L227    11.7 km
+    2. L227  -> L269    11.5 km
+    3. L269  -> L231     2.6 km
+    4. L231  -> L194     4.9 km
+    5. L194  -> L082     3.6 km
+    6. L082  -> L037     9.0 km
+    7. L037  -> L199     4.5 km
+    8. L199  -> L275    16.5 km
+    9. L275  -> L097    12.5 km
+   10. L097  -> L172    20.4 km
+   76. L285  -> D       26.3 km
+TOTAL ROUTE LENGTH (nearest neighbour): 725.4 km
+After 2-opt improvement              : 623.0 km
+
+======================================================================
+RUNTIME OF MAJOR STEPS
+======================================================================
+  sort           1.788 ms
+  knapsack       8.985 ms
+  dijkstra      32.113 ms
+  tsp_nn         0.461 ms

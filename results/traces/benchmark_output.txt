@@ -1,0 +1,54 @@
+
+[1] Sorting: merge sort vs insertion sort vs Python's sorted()
+  n=   100: merge      0.12 ms | insertion      0.25 ms | sorted()    0.01 ms
+  n=   500: merge      0.78 ms | insertion      5.55 ms | sorted()    0.10 ms
+  n=  1000: merge      1.74 ms | insertion     20.41 ms | sorted()    0.21 ms
+  n=  2000: merge      3.75 ms | insertion     85.28 ms | sorted()    0.45 ms
+  n=  5000: merge     10.57 ms | insertion    533.41 ms | sorted()    1.41 ms
+  n= 10000: merge     23.59 ms | insertion       n/a ms | sorted()    3.31 ms
+  n= 20000: merge     51.61 ms | insertion       n/a ms | sorted()    8.04 ms
+  chart saved: results/charts/01_sorting_runtime.png
+
+[2] 0/1 knapsack DP: runtime grows with n x W
+  n=  25, W=100 :     0.19 ms
+  n=  50, W=100 :     0.35 ms
+  n= 100, W=100 :     0.69 ms
+  n= 200, W=100 :     1.31 ms
+  n= 400, W=100 :     2.66 ms
+  n= 800, W=100 :     5.51 ms
+  n= 200, W=50  :     0.63 ms
+  n= 200, W=100 :     1.28 ms
+  n= 200, W=200 :     2.68 ms
+  n= 200, W=400 :     6.15 ms
+  n= 200, W=800 :    14.70 ms
+  correctness: DP == brute force on 30 random instances of 10 parcels
+  chart saved: results/charts/02_knapsack_runtime.png
+
+[3] Dijkstra single-source shortest paths
+  V=   100, E=   387:     0.11 ms
+  V=   250, E=   985:     0.23 ms
+  V=   500, E=  1983:     0.50 ms
+  V=  1000, E=  3986:     1.13 ms
+  V=  2500, E=  9983:     3.39 ms
+  V=  5000, E= 19988:     9.32 ms
+  V= 10000, E= 39986:    27.25 ms
+  correctness: Dijkstra == Bellman-Ford on a 60-node graph
+  chart saved: results/charts/03_dijkstra_runtime.png
+
+[4] Route planning: nearest neighbour vs 2-opt vs exact
+  8 stops, 30 trials: NN is on average 5.0% above optimal (worst 16.7%)
+  k=  10: NN     0.01 ms,    500.3 km | 2-opt +     0.04 ms,    460.0 km ( 8.1% shorter)
+  k=  25: NN     0.04 ms,   1011.4 km | 2-opt +     0.15 ms,    954.8 km ( 5.6% shorter)
+  k=  50: NN     0.10 ms,   1849.8 km | 2-opt +     0.93 ms,   1741.0 km ( 5.9% shorter)
+  k= 100: NN     0.39 ms,   2818.5 km | 2-opt +     5.87 ms,   2655.1 km ( 5.8% shorter)
+  k= 200: NN     2.28 ms,   4480.4 km | 2-opt +    19.32 ms,   4183.7 km ( 6.6% shorter)
+  k= 300: NN     5.62 ms,   6251.1 km | 2-opt +    84.95 ms,   5758.6 km ( 7.9% shorter)
+  chart saved: results/charts/04_tsp_runtime_and_quality.png
+
+[5] Full pipeline on the three datasets
+  small   sort=   0.01ms  knapsack=   0.03ms  dijkstra=   0.06ms  tsp_nn=   0.00ms
+  medium  sort=   0.11ms  knapsack=   0.38ms  dijkstra=   0.72ms  tsp_nn=   0.02ms
+  large   sort=   1.73ms  knapsack=   8.58ms  dijkstra=  27.37ms  tsp_nn=   0.22ms
+  chart saved: results/charts/05_pipeline_step_comparison.png
+
+All correctness checks passed. Results in results/benchmark_results.csv

@@ -1,0 +1,13 @@
+parcel_id,weight,priority,deadline,destination
+P01,5,8,4,A
+P02,8,6,2,B
+P03,3,9,4,C
+P04,10,4,8,E
+P05,6,7,6,F
+P06,4,10,2,G
+P07,12,5,10,H
+P08,2,3,6,I
+P09,7,8,3,J
+P10,9,2,12,A
+P11,3,6,5,E
+P12,6,9,6,H
